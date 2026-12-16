@@ -1,0 +1,431 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background: #210b38;
+  color: #ffffff;
+}
+
+.app {
+  width: min(1100px, 94%);
+  margin: 0 auto;
+  padding: 40px 0 60px;
+}
+
+.app h1 {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #ffffff;
+}
+
+.app > p {
+  color: #d8c8e8;
+  margin-bottom: 30px;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+  padding: 28px;
+  background: #351253;
+  border: 1px solid #603581;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+}
+
+form label {
+  align-self: end;
+  font-size: 14px;
+  font-weight: 650;
+  color: #ffffff;
+}
+
+form input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid #79549a;
+  border-radius: 9px;
+  background: #260d3d;
+  color: #ffffff;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+form input::placeholder {
+  color: #c0a9d3;
+}
+
+form input:focus {
+  border-color: #ffd84d;
+  box-shadow: 0 0 0 3px rgba(255, 216, 77, 0.15);
+}
+
+form input::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+form button {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: #f5cf35;
+  color: #2b1040;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+form button:hover {
+  background: #ffe477;
+  transform: translateY(-1px);
+}
+
+form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+.success,
+.error {
+  padding: 13px 16px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+.success {
+  color: #fff1a8;
+  background: #49351a;
+  border: 1px solid #a9872d;
+}
+
+.error {
+  color: #ffd6dc;
+  background: #541d3b;
+  border: 1px solid #a94469;
+}
+
+.routes-container {
+  margin-top: 35px;
+}
+
+.routes-container h2 {
+  margin: 28px 0 16px;
+  color: #ffffff;
+  font-size: 23px;
+}
+
+.forecast-slider {
+  padding: 20px;
+  margin: 15px 0 25px;
+  background: #351253;
+  border: 1px solid #603581;
+  border-radius: 12px;
+}
+
+.forecast-slider label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.forecast-slider input[type="range"] {
+  width: 100%;
+  accent-color: #f5cf35;
+  cursor: pointer;
+}
+
+.forecast-slider p {
+  margin: 10px 0 0;
+  color: #d8c8e8;
+  font-size: 14px;
+}
+
+.routes-container .leaflet-container {
+  height: 520px;
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid #79549a;
+  z-index: 1;
+}
+
+.route-card {
+  margin-top: 22px;
+  padding: 25px;
+  background: #351253;
+  border: 1px solid #603581;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.route-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.route-card h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #ffdc55;
+  font-size: 20px;
+}
+
+.route-card p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin: 0 0 10px;
+  border-bottom: 1px solid #56336e;
+  color: #e2d5ed;
+}
+
+.route-card p strong {
+  color: #ffffff;
+}
+
+@media (max-width: 650px) {
+  .app {
+    width: 92%;
+    padding-top: 25px;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  form button {
+    grid-column: 1;
+  }
+
+  .routes-container .leaflet-container {
+    height: 400px;
+  }
+
+  .route-card {
+    padding: 18px;
+  }
+
+  .route-card p {
+    font-size: 14px;
+  }
+}
+
+/* ===== PREMIUM DASHBOARD HEADER ===== */
+
+.app-header {
+  position: relative;
+  overflow: hidden;
+  min-height: 245px;
+  padding: 35px;
+  margin-bottom: 28px;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #351253, #210b38 75%);
+  border: 1px solid #68418a;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.header-content {
+  position: relative;
+  z-index: 3;
+}
+
+.brand-tag {
+  display: inline-block;
+  margin-bottom: 15px;
+  padding: 7px 12px;
+  border: 1px solid #80619b;
+  border-radius: 20px;
+  color: #ffdc55;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.app-header h1 {
+  color: white;
+  font-size: clamp(30px, 5vw, 46px);
+  letter-spacing: -1.5px;
+}
+
+.app-header h1 span {
+  color: #ffdc55;
+  margin-left: 8px;
+}
+
+.app-header p {
+  color: #d8c8e8;
+  font-size: 16px;
+}
+
+/* ===== ANIMATED HIGHWAY ===== */
+
+.road-animation {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 85px;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(15, 5, 28, 0.65)
+  );
+}
+
+.road-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  height: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    #f5cf35 0 45px,
+    transparent 45px 80px
+  );
+  animation: roadMove 1.3s linear infinite;
+}
+
+.moving-truck {
+  position: absolute;
+  z-index: 2;
+  bottom: 25px;
+  left: -70px;
+  font-size: 43px;
+  animation: truckDrive 11s linear infinite;
+  filter: drop-shadow(0 0 12px rgba(255, 216, 77, 0.45));
+}
+
+.road-glow {
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #f5cf35;
+  opacity: 0.5;
+  box-shadow: 0 0 18px #f5cf35;
+}
+
+@keyframes roadMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -80px 0;
+  }
+}
+
+@keyframes truckDrive {
+  from {
+    left: -70px;
+  }
+  to {
+    left: calc(100% + 70px);
+  }
+}
+
+/* ===== ROUTE SUMMARY ===== */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 25px 0 35px;
+}
+
+.summary-card {
+  position: relative;
+  padding: 22px;
+  min-height: 145px;
+  background: linear-gradient(145deg, #421b61, #301047);
+  border: 1px solid #68418a;
+  border-radius: 15px;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.summary-card:hover {
+  transform: translateY(-5px);
+  border-color: #f5cf35;
+}
+
+.summary-icon {
+  font-size: 25px;
+}
+
+.summary-card p {
+  margin: 13px 0 7px;
+  color: #d8c8e8;
+  font-size: 13px;
+}
+
+.summary-card h3 {
+  margin: 0;
+  color: #ffdc55;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+/* ===== ROUTE COMPARISON ===== */
+
+.route-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.recommended-route {
+  border: 1px solid #f5cf35;
+  box-shadow: 0 0 20px rgba(245, 207, 53, 0.08);
+}
+
+@media (max-width: 800px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .app-header {
+    padding: 25px 20px;
+    min-height: 225px;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .summary-card {
+    padding: 15px;
+    min-height: 125px;
+  }
+
+  .summary-card h3 {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moving-truck,
+  .road-line {
+    animation: none;
+  }
+}
