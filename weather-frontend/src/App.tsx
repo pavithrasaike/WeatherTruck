@@ -2,6 +2,8 @@
 import { useState } from 'react'
 import RouteMap from './RouteMap'
 import './App.css'
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
 
 interface RiskBreakdown {
   Low: number
@@ -123,7 +125,7 @@ function App() {
 
     try {
       const response = await fetch(
-        'http://127.0.0.1:8000/api/routes/',
+        `${API_BASE_URL}/api/routes/`,
         {
           method: 'POST',
           headers: {
